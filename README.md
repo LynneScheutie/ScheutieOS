@@ -9,6 +9,8 @@ macOS 版 Swift + WKWebView，Windows 版 C# WinForms + WebView2。两个平台�
 >
 > 当初做这个客户端，是为了在 macOS 上给 `chat.deepseek.com` 一个独立窗口。现在 macOS 自带这件事：用 **Safari** 打开 DeepSeek，选菜单 **「文件 › 添加到程序坞」**，就会生成一个独立窗口的 Web App——独立图标、独立窗口、独立会话，和原生应用几乎没有区别，还省掉装包与签名校验。
 >
+> 该功能需要 **macOS 14 Sonoma 及以上**（Safari 17）；macOS 13 上暂时没有等价替代，继续用旧版客户端即可。
+>
 > 已装旧版的机器可以继续用，但不会再有更新。源码与安装包继续留在仓库里；导出失效、字数统计失准这类问题不再修复。
 
 ## 为什么做这个
