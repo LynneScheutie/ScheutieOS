@@ -13,6 +13,47 @@ macOS 版 Swift + WKWebView，Windows 版 C# WinForms + WebView2。两个平台�
 >
 > 已装旧版的机器可以继续用，但不会再有更新。源码与安装包继续留在仓库里；导出失效、字数统计失准这类问题不再修复。
 
+## 下载
+
+最后版本 **8.4.2**（build 842）。三个文件内容一样，只是打包方式不同，**任选一个**：
+
+| 文件 | 大小 | 说明 |
+| --- | --- | --- |
+| [ScheutieOS-8.4.2.pkg](https://github.com/LynneScheutie/ScheutieOS/releases/download/macOS-v8.4.2/ScheutieOS-8.4.2.pkg) | 1.5 MB | **最省事**。双击一路「继续」，装完直接可用，不会被标记为「来自网络」 |
+| [ScheutieOS-8.4.2.dmg](https://github.com/LynneScheutie/ScheutieOS/releases/download/macOS-v8.4.2/ScheutieOS-8.4.2.dmg) | 1.6 MB | 有拖拽窗口，拖进「应用程序」那种熟悉的流程 |
+| [ScheutieOS-8.4.2.zip](https://github.com/LynneScheutie/ScheutieOS/releases/download/macOS-v8.4.2/ScheutieOS-8.4.2.zip) | 1.5 MB | 解压得到 app，自己拖到「应用程序」 |
+
+全部版本见 [Releases](https://github.com/LynneScheutie/ScheutieOS/releases)。
+
+> [!IMPORTANT]
+> **仅支持 Apple Silicon（M1 / M2 / M3 / M4），需要 macOS 13.0 及以上。Intel Mac 用不了。**
+> Windows 版目前只有源码，需在 Windows 上自行构建，见下方「构建」一节。
+
+## 安装
+
+1. 下载上面任意一个文件
+2. `.pkg` 直接双击安装；`.dmg` 拖进「应用程序」；`.zip` 解压后拖进「应用程序」
+3. 首次打开若提示「无法验证开发者」，到「系统设置 → 隐私与安全性」点「仍要打开」
+4. 如果提示文件已损坏，终端执行：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/ScheutieOS.app
+```
+
+用 `.pkg` 安装的话一般不会遇到第 3、4 步。
+
+打开后用你自己的 DeepSeek 账号登录即可，**软件不含任何账号或密钥**，聊天记录存在你的账号里，换机器登录就能看到。
+
+## 校验值
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `ScheutieOS-8.4.2.pkg` | `714e0000713056309079f14bbf927e6d628208733074ef8647d6f8e8c09d2177` |
+| `ScheutieOS-8.4.2.dmg` | `ec648d95b0d5ba124a5b1ac1853fe58075927b622966fb51c7f3b0a891b232c9` |
+| `ScheutieOS-8.4.2.zip` | `bb9d46132d8c984813c04f998ee57f0556d911ed9033c28281eab844f40fa15b` |
+
+对比方式：`shasum -a 256 文件名`。
+
 ## 为什么做这个
 
 **起因很直接：macOS 上没有一个本地的 DeepSeek 软件。** 官方只有网页版和手机 App，在 Mac 上想用，就得开浏览器、在一堆标签页里来回翻。于是先给网页做了个壳——独立图标、独立窗口、独立会话，让它看起来、用起来都像一个正经的 Mac 应用，而不是一个浏览器标签。
@@ -111,6 +152,10 @@ npm install --prefix tests jsdom
 - **不是官方客户端**。本项目与 DeepSeek 无关，只是把公开网页装进窗口
 - **CSP 收紧会影响注入**。目前靠 `adoptedStyleSheets` 绕过，如果对方改成更严格的策略，自定义 CSS 会先失效
 - **导出长度受页面渲染限制**。极长的对话如果网页本身虚拟滚动了，没渲染过的部分取不到
+
+## 问题反馈
+
+在 [Issues](https://github.com/LynneScheutie/ScheutieOS/issues) 里提交，请说明系统版本、软件版本，以及具体在做什么操作时出的问题。项目已停止维护，反馈会看，但不再修复功能性问题。
 
 ## 许可证
 
